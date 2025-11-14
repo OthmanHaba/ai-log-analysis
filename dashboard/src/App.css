@@ -19,6 +19,37 @@
 .right-panel {
   width: 450px;
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.toggle-button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #1e2749;
+  color: #9ca3af;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.toggle-button:hover {
+  background: #252f5c;
+  color: #ffffff;
+}
+
+.toggle-button.active {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
 }
 
 @media (max-width: 1200px) {

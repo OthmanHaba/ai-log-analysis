@@ -1,0 +1,169 @@
+╔════════════════════════════════════════════════════════════════╗
+║           🧪 THREAT DETECTION - QUICK TEST GUIDE               ║
+╚════════════════════════════════════════════════════════════════╝
+
+✨ NEW FEATURE: Interactive Test Panel in Dashboard!
+
+📍 ACCESS:
+   1. Open: http://localhost:3001
+   2. Click: "🧪 Test Detection" button (top right)
+   3. Select a scenario and click "🚀 Run Detection"
+
+🎯 PRE-BUILT TEST SCENARIOS:
+
+   🔴 MALICIOUS:
+   ─────────────
+   1. Malicious PowerShell
+      → PowerShell from Word + base64 encoding
+      → Expected: HIGH/CRITICAL (80-95% threat score)
+
+   2. Credential Dumping
+      → lsass memory dump attempt
+      → Expected: HIGH/CRITICAL
+
+   3. C2 Beaconing
+      → Suspicious outbound connection
+      → Expected: MEDIUM/HIGH
+
+   🟢 BENIGN:
+   ──────────
+   4. Benign Chrome
+      → Normal browser launch
+      → Expected: LOW/INFO (5-20% threat score)
+
+   5. Benign System Update
+      → Windows update process
+      → Expected: LOW/INFO
+
+   ✏️  CUSTOM:
+   ───────────
+   6. Custom Event
+      → Create your own test event
+      → Fill in all fields manually
+
+📊 WHAT YOU'LL SEE:
+
+   After clicking "Run Detection":
+
+   ✓ Threat Score (0-100%)
+     ├─ Combined ML + Anomaly score
+     └─ Higher = more suspicious
+
+   ✓ Severity Level
+     ├─ CRITICAL (≥90%): Immediate action
+     ├─ HIGH (≥70%): Urgent investigation
+     ├─ MEDIUM (≥50%): Investigate in 24h
+     ├─ LOW (≥30%): Monitor
+     └─ INFO (<30%): Normal activity
+
+   ✓ Component Scores
+     ├─ ML Probability (XGBoost)
+     └─ Anomaly Score (Isolation Forest)
+
+   ✓ Explanation
+     └─ Why was it flagged? (e.g., "suspicious parent-child")
+
+   ✓ Recommended Action
+     └─ What to do next
+
+   ✓ Top Contributing Features (SHAP)
+     └─ 5 most important features with SHAP values
+        ├─ Feature name
+        ├─ Actual value
+        ├─ SHAP contribution
+        └─ Direction (↑ increases / ↓ decreases threat)
+
+🧪 TRY THIS NOW:
+
+   1. Open http://localhost:3001
+   2. Click "🧪 Test Detection"
+   3. Select "🔴 Malicious PowerShell"
+   4. Click "🚀 Run Detection"
+   5. Watch the results appear in ~1 second!
+
+   Expected Result:
+   ─────────────────
+   Threat Score: ~85%
+   Severity: HIGH
+   Is Threat: ⚠️  YES
+
+   Top Features:
+   • suspicious_parent_child (↑ increases)
+   • has_base64 (↑ increases)
+   • cmd_length (↑ increases)
+
+🎯 QUICK COMPARISONS:
+
+   Test Both and Compare:
+   ─────────────────────────
+   Malicious PowerShell  vs  Benign Chrome
+   Score: ~85%              Score: ~15%
+   Severity: HIGH           Severity: INFO
+   Threat: YES             Threat: NO
+
+🔍 UNDERSTANDING SHAP VALUES:
+
+   Example:
+   ────────
+   Feature: suspicious_parent_child
+   Value: 1.0
+   SHAP: +0.45
+   Direction: ↑ increases
+
+   Meaning:
+   → This feature ALONE added 45% to the threat score!
+   → The parent-child relationship is highly suspicious
+
+   Another Example:
+   ────────────────
+   Feature: is_common_port
+   Value: 1.0
+   SHAP: -0.12
+   Direction: ↓ decreases
+
+   Meaning:
+   → Common port (80/443) reduces threat by 12%
+   → Normal network behavior
+
+⚡ TROUBLESHOOTING:
+
+   ❌ "Error: Failed to fetch"
+   → API not running
+   → Fix: docker-compose restart
+
+   ❌ "Error: API error: 500"
+   → Models still training
+   → Fix: Wait 30 seconds, try again
+
+   ❌ Results seem wrong
+   → Check model training logs
+   → Fix: docker-compose logs api
+
+💡 PRO TIPS:
+
+   1. Run same scenario twice → results should be identical
+   2. Test at different times → "is_night" feature will differ
+   3. Try edge cases → system process from user account
+   4. Compare similar events → see what features matter most
+
+📚 DETAILED DOCS:
+
+   • TESTING_GUIDE.md     - Full testing documentation
+   • IMPLEMENTATION.md    - How the models work
+   • README.md            - Complete user guide
+
+════════════════════════════════════════════════════════════════
+
+🎉 FEATURE HIGHLIGHTS:
+
+✓ 6 pre-built test scenarios (3 malicious, 2 benign, 1 custom)
+✓ Real-time predictions (<1 second)
+✓ Full SHAP explanations
+✓ Severity levels with color coding
+✓ Recommended actions for each alert
+✓ Top 5 contributing features
+✓ Custom event builder
+
+════════════════════════════════════════════════════════════════
+
+Ready to test? → http://localhost:3001 🚀

@@ -3,11 +3,13 @@ import './App.css';
 import AlertFeed from './components/AlertFeed';
 import AlertDetail from './components/AlertDetail';
 import ModelMetrics from './components/ModelMetrics';
+import TestPanel from './components/TestPanel';
 import Header from './components/Header';
 
 function App() {
   const [alerts, setAlerts] = useState([]);
   const [selectedAlert, setSelectedAlert] = useState(null);
+  const [activeView, setActiveView] = useState('test'); // 'metrics' or 'test'
   const [stats, setStats] = useState({
     total_predictions: 0,
     total_threats: 0,
@@ -95,7 +97,24 @@ function App() {
               onClose={handleCloseDetail}
             />
           ) : (
-            <ModelMetrics />
+            <>
+              <div className="view-toggle">
+                <button
+                  className={`toggle-button ${activeView === 'test' ? 'active' : ''}`}
+                  onClick={() => setActiveView('test')}
+                >
+                  🧪 Test Detection
+                </button>
+                <button
+                  className={`toggle-button ${activeView === 'metrics' ? 'active' : ''}`}
+                  onClick={() => setActiveView('metrics')}
+                >
+                  📊 Model Info
+                </button>
+              </div>
+
+              {activeView === 'test' ? <TestPanel /> : <ModelMetrics />}
+            </>
           )}
         </div>
       </div>

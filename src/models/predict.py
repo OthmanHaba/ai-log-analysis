@@ -18,7 +18,9 @@ class ThreatDetector:
         """Load all trained models"""
         print(f"Loading models from {self.model_dir}...")
 
-        self.feature_pipeline = joblib.load(self.model_dir / 'feature_pipeline.joblib')
+        # Load feature pipeline using the class method
+        from src.features.feature_engineering import FeaturePipeline
+        self.feature_pipeline = FeaturePipeline.load(self.model_dir / 'feature_pipeline.joblib')
         self.isolation_forest = joblib.load(self.model_dir / 'isolation_forest.joblib')
         self.xgb_model = joblib.load(self.model_dir / 'xgboost_model.joblib')
 
