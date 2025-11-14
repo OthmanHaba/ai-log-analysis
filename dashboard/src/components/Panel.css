@@ -1,0 +1,85 @@
+/* Grafana-style Panel Component Styles */
+
+.grafana-panel {
+  background: #181b1f;
+  border: 1px solid #212124;
+  border-radius: 3px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.grafana-panel:hover {
+  border-color: #2d2e33;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
+}
+
+.grafana-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #212124;
+}
+
+.grafana-panel-title {
+  color: #d8d9da;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.grafana-panel-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.grafana-panel-content {
+  flex: 1;
+  padding: 16px;
+  overflow: auto;
+  position: relative;
+}
+
+/* Loading state */
+.grafana-panel-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 12px;
+  color: #9fa7af;
+}
+
+.grafana-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #2d2e33;
+  border-top: 3px solid #5794f2;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error state */
+.grafana-panel-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(242, 73, 92, 0.1);
+  border: 1px solid rgba(242, 73, 92, 0.3);
+  border-radius: 3px;
+  color: #f2495c;
+}
+
+.error-icon {
+  font-size: 20px;
+}

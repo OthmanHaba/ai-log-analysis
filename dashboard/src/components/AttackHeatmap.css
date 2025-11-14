@@ -1,0 +1,298 @@
+/* MITRE ATT&CK Heatmap Styles */
+
+.attack-heatmap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.heatmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #212124;
+}
+
+.heatmap-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #d8d9da;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.heatmap-legend {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #9fa7af;
+}
+
+.legend-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1px solid #2d2e33;
+}
+
+/* Tactics Grid */
+.tactics-grid {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  flex: 1;
+}
+
+.tactic-column {
+  min-width: 120px;
+  max-width: 140px;
+  background: #18181b;
+  border: 1px solid #212124;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tactic-column:hover {
+  border-color: #464c54;
+  transform: translateY(-2px);
+}
+
+.tactic-column.selected {
+  border-color: #5794f2;
+  box-shadow: 0 0 10px rgba(87, 148, 242, 0.3);
+}
+
+.tactic-header {
+  padding: 12px 8px;
+  background: #1e2023;
+  border-top: 3px solid #5794f2;
+  text-align: center;
+}
+
+.tactic-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #d8d9da;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+}
+
+.tactic-count {
+  font-size: 18px;
+  font-weight: 700;
+  color: #5794f2;
+}
+
+/* Techniques */
+.technique-list {
+  padding: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.technique-cell {
+  padding: 8px;
+  margin-bottom: 6px;
+  border-radius: 2px;
+  border: 1px solid rgba(45, 46, 51, 0.5);
+  transition: all 0.2s ease;
+  cursor: help;
+}
+
+.technique-cell:hover {
+  transform: scale(1.05);
+  border-color: #5794f2;
+  z-index: 10;
+}
+
+.technique-id {
+  font-size: 10px;
+  font-family: 'Roboto Mono', monospace;
+  color: #9fa7af;
+  margin-bottom: 2px;
+}
+
+.technique-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: #d8d9da;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.technique-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.no-techniques {
+  text-align: center;
+  padding: 20px 8px;
+  font-size: 11px;
+  color: #6e7681;
+  font-style: italic;
+}
+
+/* Tactic Details */
+.tactic-details {
+  margin-top: 16px;
+  padding: 16px;
+  background: #1e2023;
+  border: 1px solid #2d2e33;
+  border-radius: 3px;
+}
+
+.details-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: #d8d9da;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #2d2e33;
+  padding-bottom: 8px;
+}
+
+.details-content {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.technique-detail {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #18181b;
+  border: 1px solid #212124;
+  border-radius: 3px;
+}
+
+.technique-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.technique-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  background: rgba(87, 148, 242, 0.2);
+  border: 1px solid rgba(87, 148, 242, 0.4);
+  border-radius: 2px;
+  font-size: 10px;
+  color: #5794f2;
+  font-family: 'Roboto Mono', monospace;
+  font-weight: 600;
+}
+
+.technique-detail-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d8d9da;
+}
+
+.detection-count {
+  font-size: 12px;
+  color: #9fa7af;
+}
+
+.technique-description {
+  font-size: 12px;
+  color: #9fa7af;
+  line-height: 1.5;
+}
+
+/* Summary Stats */
+.heatmap-summary {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #212124;
+}
+
+.summary-stat {
+  flex: 1;
+}
+
+.summary-label {
+  font-size: 11px;
+  color: #9fa7af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.summary-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #5794f2;
+}
+
+/* Scrollbar for technique list */
+.technique-list::-webkit-scrollbar,
+.details-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.technique-list::-webkit-scrollbar-track,
+.details-content::-webkit-scrollbar-track {
+  background: #18181b;
+}
+
+.technique-list::-webkit-scrollbar-thumb,
+.details-content::-webkit-scrollbar-thumb {
+  background: #3d3e42;
+  border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .tactics-grid {
+    flex-wrap: wrap;
+  }
+
+  .tactic-column {
+    min-width: 100px;
+    max-width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heatmap-legend {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tactics-grid {
+    gap: 6px;
+  }
+
+  .tactic-column {
+    min-width: 90px;
+    max-width: 100px;
+  }
+
+  .heatmap-summary {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

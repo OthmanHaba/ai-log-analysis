@@ -1,11 +1,26 @@
+// import React from 'react';
+// import ReactDOM from 'react-dom/client';
+// import './App.css';
+// import App from './App';
+
+// const root = ReactDOM.createRoot(document.getElementById('root'));
+// root.render(
+//   <React.StrictMode>
+//     <App />
+//     {/* <GrafanaApp /> */}
+//   </React.StrictMode>
+// );
+
+/**
+ * Main entry point for Grafana-style Dashboard
+ */
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './App.css';
-import App from './App';
+import GrafanaApp from './GrafanaApp';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <GrafanaApp />
   </React.StrictMode>
 );

@@ -8,7 +8,10 @@ from typing import List, Optional, Dict, Any
 import sys
 sys.path.append('.')
 
-from src.models.predict import ThreatDetector
+try:
+    from src.models.enhanced_predict import EnhancedThreatDetector as ThreatDetector
+except:
+    from src.models.predict import ThreatDetector
 from prometheus_client import Counter, Histogram, Gauge, generate_latest
 from fastapi.responses import Response
 import time
@@ -81,12 +84,14 @@ class SecurityEvent(BaseModel):
 class PredictionResponse(BaseModel):
     is_threat: bool
     threat_probability: float
-    anomaly_score: float
+    anomaly_score: Optional[float] = None  # Legacy field
     threat_score: float
     severity: str
     top_features: List[Dict[str, Any]]
     explanation: str
     recommended_action: str
+    predicted_technique: Optional[str] = None  # NEW: MITRE ATT&CK technique
+    model_contributions: Optional[Dict[str, float]] = None  # NEW: Individual model scores
 
 class BatchPredictionRequest(BaseModel):
     events: List[SecurityEvent]
@@ -205,21 +210,27 @@ async def model_info():
     if detector is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
 
-    return {
-        "feature_count": len(detector.feature_pipeline.feature_names),
-        "features": detector.feature_pipeline.feature_names,
-        "models": {
-            "isolation_forest": {
-                "type": "IsolationForest",
-                "n_estimators": detector.isolation_forest.n_estimators
-            },
-            "xgboost": {
-                "type": "XGBClassifier",
-                "n_estimators": detector.xgb_model.n_estimators,
-                "max_depth": detector.xgb_model.max_depth
+    try:
+        # Try enhanced detector first
+        return detector.get_model_info()
+    except:
+        # Fallback to legacy info
+        return {
+            "model_type": "legacy",
+            "feature_count": len(detector.feature_pipeline.feature_names),
+            "features": detector.feature_pipeline.feature_names,
+            "models": {
+                "isolation_forest": {
+                    "type": "IsolationForest",
+                    "n_estimators": detector.isolation_forest.n_estimators
+                },
+                "xgboost": {
+                    "type": "XGBClassifier",
+                    "n_estimators": detector.xgb_model.n_estimators,
+                    "max_depth": detector.xgb_model.max_depth
+                }
             }
         }
-    }
 
 # Stats endpoint
 @app.get("/stats")
