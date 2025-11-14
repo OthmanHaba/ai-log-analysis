@@ -1,0 +1,82 @@
+╔════════════════════════════════════════════════════════════════╗
+║       THREAT DETECTION AI - ACCESS POINTS                      ║
+╚════════════════════════════════════════════════════════════════╝
+
+🌐 WEB INTERFACES:
+
+  • API Server:     http://localhost:8000
+  • API Docs:       http://localhost:8000/docs  (Swagger UI)
+  • Dashboard:      http://localhost:3001       ⚠️  Changed from 3000
+  • Health Check:   http://localhost:8000/health
+  • Statistics:     http://localhost:8000/stats
+  • Metrics:        http://localhost:8001/metrics
+
+📊 QUICK TESTS:
+
+  # 1. Check API health
+  curl http://localhost:8000/health
+
+  # 2. Get model info
+  curl http://localhost:8000/model/info
+
+  # 3. Test threat detection (malicious)
+  curl -X POST http://localhost:8000/detect \
+    -H "Content-Type: application/json" \
+    -d '{
+      "timestamp": "2024-01-15T14:30:00",
+      "event_type": "process_creation",
+      "process_name": "powershell.exe",
+      "parent_process": "winword.exe",
+      "command_line": "powershell.exe -enc aQBlAHgAIAAoAA==",
+      "user": "alice",
+      "src_ip": "10.0.1.100",
+      "dst_ip": "192.168.1.50",
+      "dst_port": 4444,
+      "bytes_sent": 5000,
+      "bytes_recv": 2000
+    }'
+
+  # 4. Run automated tests
+  bash TEST_DOCKER.sh
+
+🐳 DOCKER COMMANDS:
+
+  # View logs
+  docker-compose logs -f api
+  docker-compose logs -f dashboard
+
+  # Restart services
+  docker-compose restart
+
+  # Stop services
+  docker-compose down
+
+  # View running containers
+  docker-compose ps
+
+⚠️  PORT CHANGE NOTICE:
+  Dashboard changed from port 3000 → 3001
+  (Port 3000 was already in use by whatsapp-service)
+
+📁 DATA LOCATIONS:
+  • Models:  ./models/
+  • Data:    ./data/
+  • Logs:    ./logs/
+
+✨ FIRST RUN:
+  On first startup, the API will:
+  1. Generate synthetic training data (~10,500 events)
+  2. Train ML models (~30 seconds)
+  3. Start API server
+
+  Wait 1-2 minutes before accessing the dashboard.
+
+📚 DOCUMENTATION:
+  • README.md                   - Main documentation
+  • DOCKER_SETUP.md             - Docker guide
+  • DOCKER_TROUBLESHOOTING.md   - Fix common issues
+  • IMPLEMENTATION.md           - Technical details
+
+════════════════════════════════════════════════════════════════
+Status: ✅ RUNNING | Dashboard: http://localhost:3001
+════════════════════════════════════════════════════════════════

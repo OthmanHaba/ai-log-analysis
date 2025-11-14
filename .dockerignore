@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+
+# Data (will be generated in container or mounted)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Models (will be generated in container or mounted)
+models/*.joblib
+models/*.json
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dashboard/build/
+dashboard/node_modules/
+
+# Git
+.git/
+.gitignore
+
+# Documentation (not needed in container)
+*.md
+*.txt
+!requirements.txt
+
+# Tests (not needed in production container)
+tests/
+
+# Notebooks
+notebooks/

@@ -1,0 +1,31 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Install system dependencies and Python packages in one layer
+COPY requirements.txt .
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    python3-dev \
+    && pip install --no-cache-dir -r requirements.txt \
+    && apt-get purge -y --auto-remove gcc g++ python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy application code
+COPY src/ ./src/
+COPY config/ ./config/
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+
+# Create directories
+RUN mkdir -p models data/raw data/processed data/labels logs
+
+# Make entrypoint executable
+RUN chmod +x /docker-entrypoint.sh
+
+# Expose ports
+EXPOSE 8000 8001
+
+# Use entrypoint
+ENTRYPOINT ["/docker-entrypoint.sh"]
+CMD ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -1,0 +1,164 @@
+.alert-detail {
+  height: calc(100vh - 140px);
+  overflow-y: auto;
+}
+
+.detail-section {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #1e2749;
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.threat-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.score-item {
+  text-align: center;
+}
+
+.score-item.large {
+  padding: 20px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 8px;
+}
+
+.score-label {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.score-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.score-value.large {
+  font-size: 36px;
+  color: #f59e0b;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.score-item.small {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.explanation-box,
+.action-box {
+  background: rgba(59, 130, 246, 0.1);
+  padding: 12px;
+  border-radius: 6px;
+  border-left: 3px solid #3b82f6;
+  color: #d1d5db;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.action-box {
+  background: rgba(16, 185, 129, 0.1);
+  border-left-color: #10b981;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-item {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.feature-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.feature-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.feature-contribution {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.feature-contribution.increases {
+  color: #dc2626;
+}
+
+.feature-contribution.decreases {
+  color: #10b981;
+}
+
+.feature-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.details-table {
+  width: 100%;
+  font-size: 13px;
+}
+
+.details-table tr {
+  border-bottom: 1px solid #1e2749;
+}
+
+.details-table tr:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  padding: 8px 0;
+  color: #9ca3af;
+  width: 40%;
+  font-weight: 500;
+}
+
+.detail-value {
+  padding: 8px 0;
+  color: #ffffff;
+}
+
+.detail-value.code {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px 8px;
+  border-radius: 4px;
+  word-break: break-all;
+}

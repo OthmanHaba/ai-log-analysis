@@ -1,0 +1,131 @@
+.App {
+  min-height: 100vh;
+  background: #0a0e27;
+}
+
+.main-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.left-panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.right-panel {
+  width: 450px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1200px) {
+  .main-container {
+    flex-direction: column;
+  }
+
+  .right-panel {
+    width: 100%;
+  }
+}
+
+/* Card styles */
+.card {
+  background: #151b3d;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  border: 1px solid #1e2749;
+}
+
+.card-header {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Severity badges */
+.severity-badge {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.severity-CRITICAL {
+  background: #dc2626;
+  color: white;
+}
+
+.severity-HIGH {
+  background: #f59e0b;
+  color: white;
+}
+
+.severity-MEDIUM {
+  background: #3b82f6;
+  color: white;
+}
+
+.severity-LOW {
+  background: #10b981;
+  color: white;
+}
+
+.severity-INFO {
+  background: #6b7280;
+  color: white;
+}
+
+/* Button styles */
+.button {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.button-primary {
+  background: #3b82f6;
+  color: white;
+}
+
+.button-primary:hover {
+  background: #2563eb;
+}
+
+.button-secondary {
+  background: #374151;
+  color: white;
+}
+
+.button-secondary:hover {
+  background: #4b5563;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #151b3d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
